@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-01T14:57:35.3047978+07:00",
+  "title": "Design System: Automotive Service SaaS",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "#121826",
+        "tonalRamp": [
+          "oklch(15% 0.03 260)",
+          "oklch(24% 0.03 260)",
+          "oklch(34% 0.03 260)",
+          "oklch(46% 0.025 260)",
+          "oklch(60% 0.02 260)",
+          "oklch(74% 0.015 260)",
+          "oklch(88% 0.01 260)",
+          "oklch(96% 0.005 260)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#f7f8fb",
+        "tonalRamp": [
+          "oklch(20% 0.01 260)",
+          "oklch(34% 0.01 260)",
+          "oklch(48% 0.01 260)",
+          "oklch(62% 0.008 260)",
+          "oklch(76% 0.006 260)",
+          "oklch(88% 0.005 260)",
+          "oklch(95% 0.004 260)",
+          "oklch(98% 0.003 260)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Operational Teal",
+        "canonical": "#0f766e",
+        "tonalRamp": [
+          "oklch(18% 0.06 185)",
+          "oklch(28% 0.08 185)",
+          "oklch(38% 0.09 185)",
+          "oklch(48% 0.1 185)",
+          "oklch(58% 0.09 185)",
+          "oklch(70% 0.07 185)",
+          "oklch(84% 0.04 185)",
+          "oklch(95% 0.02 185)"
+        ]
+      },
+      "signal": {
+        "role": "secondary",
+        "displayName": "Service Signal",
+        "canonical": "#c2410c",
+        "tonalRamp": [
+          "oklch(18% 0.07 45)",
+          "oklch(28% 0.09 45)",
+          "oklch(40% 0.12 45)",
+          "oklch(52% 0.14 45)",
+          "oklch(64% 0.11 45)",
+          "oklch(76% 0.07 45)",
+          "oklch(88% 0.04 45)",
+          "oklch(96% 0.02 45)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Workspace Title",
+        "purpose": "Page and section titles in the operational app."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Readable product copy and supporting text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation, buttons, metadata, and compact controls."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-fast",
+        "value": "150ms ease-out",
+        "purpose": "Hover, focus, and active state transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary command button for committing an action.",
+      "html": "<button class=\"ds-btn-primary\">Save changes</button>",
+      "css": ".ds-btn-primary { background: #0f766e; color: #ffffff; border: 0; border-radius: 6px; padding: 8px 16px; font: 500 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; transition: background 150ms ease-out; } .ds-btn-primary:hover { background: #115e59; } .ds-btn-primary:focus-visible { outline: 3px solid rgba(15, 118, 110, 0.35); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary command button for navigation or alternate actions.",
+      "html": "<button class=\"ds-btn-secondary\">View details</button>",
+      "css": ".ds-btn-secondary { background: #ffffff; color: #121826; border: 1px solid #d8dde8; border-radius: 6px; padding: 8px 16px; font: 500 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; transition: background 150ms ease-out, border-color 150ms ease-out; } .ds-btn-secondary:hover { background: #f7f8fb; border-color: #b9c1d1; } .ds-btn-secondary:focus-visible { outline: 3px solid rgba(15, 118, 110, 0.35); outline-offset: 2px; }"
+    },
+    {
+      "name": "Dashboard Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Compact operational panel for dashboard status.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-title\">Jobs today</p><p class=\"ds-card-value\">Ready</p></div>",
+      "css": ".ds-card { background: #ffffff; color: #121826; border: 1px solid #d8dde8; border-radius: 8px; padding: 20px; } .ds-card-title { margin: 0; color: #334155; font: 500 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-card-value { margin: 12px 0 0; color: #64748b; font: 400 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }"
+    },
+    {
+      "name": "Sidebar Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Compact sidebar item for daily workspace navigation.",
+      "html": "<a class=\"ds-nav-item\" href=\"#\">Bookings</a>",
+      "css": ".ds-nav-item { display: block; color: #334155; border-radius: 6px; padding: 8px 12px; font: 500 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; text-decoration: none; transition: background 150ms ease-out, color 150ms ease-out; } .ds-nav-item:hover { background: #f7f8fb; color: #121826; } .ds-nav-item:focus-visible { outline: 3px solid rgba(15, 118, 110, 0.35); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Service Control Desk",
+    "overview": "The interface should feel like a reliable operating surface for a busy automotive service business: calm, readable, and built for repeated use. It uses restrained color, familiar navigation, and clear separation between sidebar, content, and status areas.",
+    "keyCharacteristics": [
+      "Restrained product UI with one primary accent.",
+      "Light surfaces with clear ink and low-noise dividers.",
+      "Compact navigation and dashboard panels.",
+      "Standard controls over custom affordances.",
+      "Status clarity before decoration."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Operational Teal is the only primary action color. Do not introduce extra action hues without a product reason.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal Is Earned Rule",
+        "body": "Service Signal appears only for warning, attention, or priority state. It is not a decorative accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Work Surface Rule",
+        "body": "Do not use display typography for operational controls, dense panels, tables, or navigation.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Cards and panels use borders, not soft drop shadows. Add elevation only when a real overlay, menu, modal, or toast needs to sit above the workspace.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do make branch scope visible on operational screens.",
+      "Do use Operational Teal for primary actions and active selection only.",
+      "Do keep dashboard panels dense but readable.",
+      "Do use standard app patterns for navigation, forms, lists, and settings.",
+      "Do keep focus states visible for keyboard users."
+    ],
+    "donts": [
+      "Don't make the app look like a generic SaaS landing template.",
+      "Don't use loud gradients, novelty UI, decorative motion, or visual flourishes that do not help the task.",
+      "Don't over-card the interface. Cards are for grouped operational information, not every sentence.",
+      "Don't make the product feel like a consumer car marketplace or a garage-themed novelty interface.",
+      "Don't use dark cockpit styling for the default operational app."
+    ]
+  }
+}

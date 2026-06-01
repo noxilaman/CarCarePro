@@ -1,0 +1,2 @@
+-- Phase 0 migration stub.
+-- golang-migrate creates and manages the schema_migrations table automatically.

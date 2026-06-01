@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS export_jobs;
+DROP TABLE IF EXISTS audit_events;
+DROP TABLE IF EXISTS qc_checks;
+DROP TABLE IF EXISTS photos;
+DROP TABLE IF EXISTS service_items;
+DROP TABLE IF EXISTS jobs;
+DROP TABLE IF EXISTS bookings;
+DROP TABLE IF EXISTS work_zones;
+DROP TABLE IF EXISTS workflow_steps;
+DROP TABLE IF EXISTS workflows;
+DROP TABLE IF EXISTS catalog_services;
+DROP TABLE IF EXISTS vehicles;
+DROP TABLE IF EXISTS customers;
+DROP TABLE IF EXISTS user_branch_permissions;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS branches;
+DROP TABLE IF EXISTS companies;

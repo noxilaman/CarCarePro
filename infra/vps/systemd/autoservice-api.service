@@ -1,0 +1,17 @@
+[Unit]
+Description=Autoservice SaaS Go API
+After=network.target mysql.service redis-server.service
+
+[Service]
+Type=simple
+User=autoservice
+Group=autoservice
+WorkingDirectory=/opt/autoservice/api
+EnvironmentFile=/opt/autoservice/api/.env
+ExecStart=/opt/autoservice/api/autoservice-api
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

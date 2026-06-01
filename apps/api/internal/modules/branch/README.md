@@ -1,0 +1,3 @@
+# Branch Module
+
+Placeholder for a future module.

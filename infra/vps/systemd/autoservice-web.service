@@ -1,0 +1,17 @@
+[Unit]
+Description=Autoservice SaaS Next.js Web
+After=network.target autoservice-api.service
+
+[Service]
+Type=simple
+User=autoservice
+Group=autoservice
+WorkingDirectory=/opt/autoservice/web
+EnvironmentFile=/opt/autoservice/web/.env
+ExecStart=/usr/bin/node /opt/autoservice/web/server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
