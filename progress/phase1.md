@@ -11,28 +11,39 @@ Create the initial domain foundation from the agreed glossary without implementi
 ## Completed
 
 - Backend unit test validation passed with `C:\Program Files\Go\bin\go.exe test ./...`.
+- Frontend dependency audit cleaned to 0 vulnerabilities.
+- Frontend lint passes with ESLint 9.
+- Frontend production build passes on Next.js 16.2.6.
+- Frontend product design context initialized.
+- Frontend visual system documented.
+- Dashboard frontend shell polished and locally verified.
+- API runtime health validated with local MariaDB and Redis.
+- Core domain migrations applied successfully to local MariaDB, schema version 2, dirty false.
+- Development seed command validated.
+- Seeded Company and Branch API endpoints validated with dev auth headers.
+- HTTP handler unit tests added for Company and Branch endpoints.
+- Backend unit test validation passed after handler test expansion with `C:\Program Files\Go\bin\go.exe test ./...`.
+- Database-backed repository tests added for Company and Branch with transaction rollback fixtures.
+- Backend unit test validation passed after repository test expansion with `C:\Program Files\Go\bin\go.exe test ./...`.
+- Health check handler tests added for healthy, MySQL degraded, and Redis degraded responses.
+- Backend unit test validation passed after health test expansion with `C:\Program Files\Go\bin\go.exe test ./...`.
 
 ## In Progress
 
-- Core domain database migration validation.
 - Auth and permission design review.
 - API contract review.
 - Backend implementation spec review.
-- Company and Branch reference CRUD implementation.
 - No-Docker VPS deployment architecture review.
-- Frontend product design context initialized.
-- Frontend visual system documented.
+- Company and Branch reference CRUD implementation.
 
 ## Planned
 
 - Review migration naming and relationships.
 - Add minimal backend model structs if needed.
 - Use API contracts to implement first CRUD endpoints.
-- Expand Company and Branch tests after Go is available locally.
-- Expand tests around health checks after database and Redis test doubles are introduced.
 - Implement auth only after the design is reviewed.
 - Prove manual VPS release flow before CI/CD automation.
-- Generate DESIGN.md from the existing frontend when ready.
+- Install or vendor a repeatable migration runner for local and VPS workflows.
 
 ## Out Of Scope For Now
 

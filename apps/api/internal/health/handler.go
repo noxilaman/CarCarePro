@@ -2,6 +2,7 @@ package health
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"time"
 
@@ -12,12 +13,46 @@ import (
 )
 
 type Handler struct {
-	db    database.DB
-	redis appredis.Client
+	mysql statusChecker
+	redis statusChecker
 }
 
 func New(db database.DB, redis appredis.Client) Handler {
-	return Handler{db: db, redis: redis}
+	return Handler{
+		mysql: mysqlChecker{db: db},
+		redis: redisChecker{client: redis},
+	}
+}
+
+type statusChecker interface {
+	Ping(ctx context.Context) error
+}
+
+type mysqlChecker struct {
+	db database.DB
+}
+
+func (c mysqlChecker) Ping(ctx context.Context) error {
+	sqlDB, err := c.db.DB()
+	if err != nil {
+		return err
+	}
+	return sqlDB.PingContext(ctx)
+}
+
+type redisChecker struct {
+	client appredis.Client
+}
+
+func (c redisChecker) Ping(ctx context.Context) error {
+	if c.client == nil {
+		return errors.New("redis client is nil")
+	}
+	return c.client.Ping(ctx).Err()
+}
+
+func newWithCheckers(mysql statusChecker, redis statusChecker) Handler {
+	return Handler{mysql: mysql, redis: redis}
 }
 
 func (h Handler) Handle(c *gin.Context) {
@@ -25,13 +60,12 @@ func (h Handler) Handle(c *gin.Context) {
 	defer cancel()
 
 	mysqlStatus := "ok"
-	sqlDB, err := h.db.DB()
-	if err != nil || sqlDB.PingContext(ctx) != nil {
+	if err := h.mysql.Ping(ctx); err != nil {
 		mysqlStatus = "error"
 	}
 
 	redisStatus := "ok"
-	if err := h.redis.Ping(ctx).Err(); err != nil {
+	if err := h.redis.Ping(ctx); err != nil {
 		redisStatus = "error"
 	}
 

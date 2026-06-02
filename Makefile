@@ -24,7 +24,7 @@ migrate-down:
 	migrate -path apps/api/migrations -database "mysql://autoservice:autoservice_password@tcp(localhost:3306)/autoservice_saas?multiStatements=true" down 1
 
 seed:
-	@echo "No seed data yet."
+	cd apps/api && go run ./cmd/seed
 
 test:
 	cd apps/api && go test ./...

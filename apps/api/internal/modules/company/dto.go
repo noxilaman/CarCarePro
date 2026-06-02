@@ -3,13 +3,13 @@ package company
 import "time"
 
 type Response struct {
-	ID        string     `json:"id"`
-	Name      string     `json:"name"`
-	LegalName *string    `json:"legal_name"`
-	Phone     *string    `json:"phone"`
-	Email     *string    `json:"email"`
-	CreatedAt time.Time  `json:"created_at,omitempty"`
-	UpdatedAt time.Time  `json:"updated_at"`
+	ID        string    `json:"id"`
+	Name      string    `json:"name"`
+	LegalName *string   `json:"legal_name"`
+	Phone     *string   `json:"phone"`
+	Email     *string   `json:"email"`
+	CreatedAt time.Time `json:"created_at,omitempty"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 type UpdateRequest struct {

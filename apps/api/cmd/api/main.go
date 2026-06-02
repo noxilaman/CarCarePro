@@ -23,6 +23,7 @@ import (
 	appmiddleware "carcarepro/apps/api/internal/middleware"
 	"carcarepro/apps/api/internal/modules/branch"
 	"carcarepro/apps/api/internal/modules/company"
+	"carcarepro/apps/api/internal/modules/user"
 	appqueue "carcarepro/apps/api/internal/queue"
 	appredis "carcarepro/apps/api/internal/redis"
 )
@@ -90,6 +91,7 @@ func buildRouter(log *slog.Logger, db *gorm.DB, redisClient appredis.Client) *gi
 	v1.Use(authctx.Middleware())
 	company.RegisterRoutes(v1, db)
 	branch.RegisterRoutes(v1, db)
+	user.RegisterRoutes(v1, db)
 	registerPlaceholderRoutes(v1)
 
 	return router
@@ -97,17 +99,16 @@ func buildRouter(log *slog.Logger, db *gorm.DB, redisClient appredis.Client) *gi
 
 func registerPlaceholderRoutes(v1 *gin.RouterGroup) {
 	modules := map[string]string{
-		"/auth":       "auth",
-		"/users":      "user",
-		"/customers":  "customer",
-		"/vehicles":   "vehicle",
-		"/services":   "catalog",
-		"/workflows":  "workflow",
-		"/bookings":   "booking",
-		"/jobs":       "job",
-		"/qc":         "qc",
-		"/exports":    "export",
-		"/dashboard":  "dashboard",
+		"/auth":      "auth",
+		"/customers": "customer",
+		"/vehicles":  "vehicle",
+		"/services":  "catalog",
+		"/workflows": "workflow",
+		"/bookings":  "booking",
+		"/jobs":      "job",
+		"/qc":        "qc",
+		"/exports":   "export",
+		"/dashboard": "dashboard",
 	}
 
 	for path, moduleName := range modules {

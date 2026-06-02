@@ -17,17 +17,16 @@ func TestRegisterPlaceholderRoutes(t *testing.T) {
 	registerPlaceholderRoutes(v1)
 
 	tests := map[string]string{
-		"/api/v1/auth":       "auth",
-		"/api/v1/users":      "user",
-		"/api/v1/customers":  "customer",
-		"/api/v1/vehicles":   "vehicle",
-		"/api/v1/services":   "catalog",
-		"/api/v1/workflows":  "workflow",
-		"/api/v1/bookings":   "booking",
-		"/api/v1/jobs":       "job",
-		"/api/v1/qc":         "qc",
-		"/api/v1/exports":    "export",
-		"/api/v1/dashboard":  "dashboard",
+		"/api/v1/auth":      "auth",
+		"/api/v1/customers": "customer",
+		"/api/v1/vehicles":  "vehicle",
+		"/api/v1/services":  "catalog",
+		"/api/v1/workflows": "workflow",
+		"/api/v1/bookings":  "booking",
+		"/api/v1/jobs":      "job",
+		"/api/v1/qc":        "qc",
+		"/api/v1/exports":   "export",
+		"/api/v1/dashboard": "dashboard",
 	}
 
 	for path, expectedModule := range tests {

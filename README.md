@@ -77,6 +77,22 @@ curl http://localhost:8080/api/v1/branches \
 
 Run `go mod tidy` after Go is installed to refresh `go.sum`.
 
+Seeded API checks:
+
+```bash
+curl http://localhost:8080/api/v1/companies/me \
+  -H "X-Company-ID: 00000000-0000-4000-8000-000000000001" \
+  -H "X-User-ID: 00000000-0000-4000-8000-000000001001" \
+  -H "X-Role: company_owner" \
+  -H "X-All-Branches: true"
+
+curl http://localhost:8080/api/v1/branches \
+  -H "X-Company-ID: 00000000-0000-4000-8000-000000000001" \
+  -H "X-User-ID: 00000000-0000-4000-8000-000000001001" \
+  -H "X-Role: company_owner" \
+  -H "X-All-Branches: true"
+```
+
 ## Migrations
 
 Install `golang-migrate`, start MySQL, then run:
@@ -87,6 +103,20 @@ make migrate-down
 ```
 
 Phase 0 includes an initial migration stub. Phase 1 starts the core domain foundation migration.
+
+## Seed Data
+
+Development seed data creates one Company, one Branch, one Company Owner, and the owner's branch permission:
+
+```bash
+make seed
+```
+
+Seed IDs:
+
+- Company: `00000000-0000-4000-8000-000000000001`
+- Branch: `00000000-0000-4000-8000-000000000101`
+- Owner: `00000000-0000-4000-8000-000000001001`
 
 ## Tests
 

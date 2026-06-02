@@ -23,7 +23,7 @@ Phase 1: Domain foundation.
 
 ## Phase 1 Started
 
-- Core domain migration added, pending runtime validation.
+- Core domain migration added and validated against local MariaDB.
 - Core domain data model documentation added.
 - Backend unit tests added for config loading, request ID middleware, and placeholder routes.
 - Auth and permission design added.
@@ -36,23 +36,31 @@ Phase 1: Domain foundation.
 - No-Docker VPS deployment architecture and templates added.
 - Impeccable product context initialized with PRODUCT.md and live config.
 - Impeccable design system documented with DESIGN.md and sidecar metadata.
+- Dashboard frontend shell polished and verified with lint, build, and local route checks.
+- Frontend dependency vulnerabilities resolved: upgraded Next/ESLint stack and overrode nested PostCSS to 8.5.10.
+- Local MariaDB app user created and API `/health` validated with MySQL and Redis both ok.
+- Phase 0 and Phase 1 migrations applied successfully to local MariaDB.
+- Development seed command added and validated against local MariaDB.
+- Seeded Company and Branch API endpoints validated against the running API.
 - Phase 1 progress tracking added.
+- Company and Branch HTTP handler unit tests added and validated.
+- Company and Branch database-backed repository tests added and validated.
+- Health check handler tests added and validated.
 
 ## Not Yet Done
 
 - Authentication and authorization implementation.
-- Real CRUD APIs.
 - Queue workers.
 - WebSocket realtime features.
 - Object storage integration.
 - CI/CD pipeline.
 - Production deployment configuration.
-- CRUD APIs.
+- CRUD modules beyond Company and Branch.
 
 ## Known Local Environment Limits
 
-- Go was not available on PATH during local validation.
 - Docker was not available on PATH during local validation.
-- Frontend package installation was interrupted before verification completed.
 - Backend unit tests passed with `C:\Program Files\Go\bin\go.exe test ./...`.
 - Go is installed, but the current shell PATH still does not resolve `go` directly.
+- Frontend audit, lint, and production build pass.
+- `migrate` CLI is not installed on PATH; migrations were validated with `go run` using golang-migrate.
